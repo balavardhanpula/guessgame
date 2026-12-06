@@ -33,10 +33,7 @@ export function Layout() {
         <Outlet />
       </main>
       <footer className="site-foot">
-        <p>
-          Hunch is a number-guessing game by{' '}
-          <a href="https://balavardhan.dev" target="_blank" rel="noreferrer">Bala Vardhan Pula</a>.
-        </p>
+        <p>Hunch · A number-guessing game. Scores and streaks stay in your browser.</p>
         <a href="https://github.com/balavardhanpula/guessgame" target="_blank" rel="noreferrer">Source on GitHub</a>
       </footer>
     </div>
