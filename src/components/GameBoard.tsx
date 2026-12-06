@@ -23,9 +23,11 @@ interface GameBoardProps {
   mode: Mode;
   secret: number;
   onFinish: (game: FinishedGame) => void;
+  /** Hide the mode name when the page already shows its own title. */
+  showTitle?: boolean;
 }
 
-export function GameBoard({ mode, secret, onFinish }: GameBoardProps) {
+export function GameBoard({ mode, secret, onFinish, showTitle = true }: GameBoardProps) {
   const [guesses, setGuesses] = useState<Guess[]>([]);
   const [input, setInput] = useState('');
   const [error, setError] = useState('');
@@ -76,11 +78,13 @@ export function GameBoard({ mode, secret, onFinish }: GameBoardProps) {
 
   return (
     <section className="board" aria-label={`${mode.name} game, numbers 1 to ${mode.max}`}>
-      <header className="board-head">
-        <div>
-          <p className="board-mode">{mode.name}</p>
-          <p className="board-range">1 to {mode.max.toLocaleString('en-IN')}</p>
-        </div>
+      <header className={`board-head${showTitle ? '' : ' is-untitled'}`}>
+        {showTitle && (
+          <div>
+            <p className="board-mode">{mode.name}</p>
+            <p className="board-range">1 to {mode.max.toLocaleString('en-IN')}</p>
+          </div>
+        )}
         <dl className="board-meters">
           <div>
             <dt>Tries left</dt>
@@ -131,7 +135,7 @@ export function GameBoard({ mode, secret, onFinish }: GameBoardProps) {
             inputMode="numeric"
             autoComplete="off"
             enterKeyHint="go"
-            placeholder={guesses.length ? `${Math.floor((range.low + range.high) / 2)}?` : 'Your guess'}
+            placeholder={`${Math.floor((range.low + range.high) / 2)}?`}
             value={input}
             onChange={(e) => {
               setInput(e.target.value.replace(/[^\d]/g, '').slice(0, 4));

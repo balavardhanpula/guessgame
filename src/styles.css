@@ -133,6 +133,7 @@ main { flex: 1; }
 /* Board */
 .page-play { max-width: 920px; margin-inline: auto; padding-top: 40px; }
 .daily-head { margin-bottom: 32px; }
+.board-head.is-untitled { justify-content: flex-start; }
 .board-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 64px; }
 .board-mode { font-size: 34px; font-weight: 850; font-stretch: 125%; letter-spacing: -0.02em; line-height: 1; }
 .board-range { margin-top: 6px; color: var(--graphite); font-weight: 600; }

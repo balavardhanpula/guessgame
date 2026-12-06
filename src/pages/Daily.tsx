@@ -73,7 +73,7 @@ export function Daily() {
           actions={<Link to="/play" className="btn btn-line">Free play while you wait</Link>}
         />
       ) : (
-        <GameBoard mode={DAILY_MODE} secret={secret} onFinish={finish} />
+        <GameBoard mode={DAILY_MODE} secret={secret} onFinish={finish} showTitle={false} />
       )}
     </div>
   );
